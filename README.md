@@ -13,11 +13,8 @@ arman   platform-engineer   göttingen    k8s scheduling · energy · gitops · 
 
 $ kubectl drain profile-worker3 --ignore-daemonsets
 node/profile-worker3 cordoned
-evicting pod arman/spread-77fb9db889-b4jrw
-evicting pod arman/spread-77fb9db889-8hcv7
-pod/spread-77fb9db889-8hcv7 evicted
-evicting pod arman/spread-77fb9db889-b4jrw
-pod/spread-77fb9db889-b4jrw evicted
+evicting pod arman/spread-77fb9db889-lm2bf
+pod/spread-77fb9db889-lm2bf evicted
 node/profile-worker3 drained
 
 $ docker stop profile-worker3
@@ -25,19 +22,19 @@ profile-worker3
 
 $ kubectl get nodes
 NAME                    STATUS                        ROLES           AGE   VERSION
-profile-control-plane   Ready                         control-plane   90s   v1.37.0
-profile-worker          Ready                         <none>          75s   v1.37.0
-profile-worker2         Ready                         <none>          74s   v1.37.0
-profile-worker3         NotReady,SchedulingDisabled   <none>          75s   v1.37.0
+profile-control-plane   Ready                         control-plane   79s   v1.37.0
+profile-worker          Ready                         <none>          64s   v1.37.0
+profile-worker2         Ready                         <none>          64s   v1.37.0
+profile-worker3         NotReady,SchedulingDisabled   <none>          64s   v1.37.0
 
 $ kubectl -n arman get pods -o custom-columns=POD:.metadata.name,NODE:.spec.nodeName
 POD                       NODE
-spread-77fb9db889-2k5cb   profile-worker
-spread-77fb9db889-2k7cz   profile-worker2
-spread-77fb9db889-gmp94   profile-worker2
-spread-77fb9db889-r2tlx   profile-worker
+spread-77fb9db889-qbs76   profile-worker
+spread-77fb9db889-qf9t6   profile-worker2
+spread-77fb9db889-rwp2q   profile-worker2
+spread-77fb9db889-vg2td   profile-worker
 ```
-<sub>Real output from a kind cluster, rebuilt daily by <a href="https://github.com/armantorkzaban/armantorkzaban/actions/runs/49942790464">this run</a>. One worker is drained and switched off, and the run fails if the pods don't spread evenly over the rest. Wattproof will do this to real servers.</sub>
+<sub>Real output from a kind cluster, rebuilt daily by <a href="https://github.com/armantorkzaban/armantorkzaban/actions/runs/50193724576">this run</a>. One worker is drained and switched off, and the run fails if the pods don't spread evenly over the rest. Wattproof will do this to real servers.</sub>
 <!-- cluster:end -->
 
 #### Building
